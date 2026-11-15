@@ -1,0 +1,37 @@
+#include <stdio.h>
+
+void swap(int *a, int *b) {
+    int temp;
+
+    temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+// This function receives copies of the values, not their addresses.
+// Therefore, changes made here do not affect the original variables.
+void broken_swap(int a, int b) {
+    int temp;
+
+    temp = a;
+    a = b;
+    b = temp;
+}
+
+int main() {
+    int x = 10, y = 20;
+
+    printf("Before swap: x = %d, y = %d\n", x, y);
+
+    swap(&x, &y);
+
+    printf("After swap: x = %d, y = %d\n", x, y);
+
+    printf("\nBefore broken_swap: x = %d, y = %d\n", x, y);
+
+    broken_swap(x, y);
+
+    printf("After broken_swap: x = %d, y = %d\n", x, y);
+
+    return 0;
+}
