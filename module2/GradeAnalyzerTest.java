@@ -1,60 +1,46 @@
 import org.junit.jupiter.api.Test;
-import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class GradeAnalyzerTest {
 
     @Test
-    void calculateAverageWithMultipleScores() {
+    void calculateAverage_returnsZero_whenListIsEmpty() {
         ArrayList<Integer> scores = new ArrayList<>();
-        scores.add(80);
-        scores.add(90);
-        scores.add(100);
-
-        assertEquals(90.0, GradeAnalyzer.calculateAverage(scores), 0.001);
+        assertEquals(0.0, GradeAnalyzer.calculateAverage(scores));
     }
 
     @Test
-    void calculateAverageWithOneScore() {
-        ArrayList<Integer> scores = new ArrayList<>();
-        scores.add(75);
-
-        assertEquals(75.0, GradeAnalyzer.calculateAverage(scores), 0.001);
+    void calculateAverage_returnsCorrectAverage_forTypicalScores() {
+        ArrayList<Integer> scores = new ArrayList<>(Arrays.asList(80, 90, 100));
+        assertEquals(90.0, GradeAnalyzer.calculateAverage(scores));
     }
 
     @Test
-    void calculateAverageWithEmptyList() {
-        ArrayList<Integer> scores = new ArrayList<>();
-
-        assertEquals(0.0, GradeAnalyzer.calculateAverage(scores), 0.001);
+    void calculateAverage_returnsSingleValue_whenListHasOneItem() {
+        ArrayList<Integer> scores = new ArrayList<>(Arrays.asList(75));
+        assertEquals(75.0, GradeAnalyzer.calculateAverage(scores));
     }
 
     @Test
-    void calculateAverageWithZeroScores() {
-        ArrayList<Integer> scores = new ArrayList<>();
-        scores.add(0);
-        scores.add(0);
-        scores.add(0);
-
-        assertEquals(0.0, GradeAnalyzer.calculateAverage(scores), 0.001);
+    void calculateAverage_returnsDouble_notInteger() {
+        // 1 + 2 = 3, divided by 2 = 1.5, not 1
+        ArrayList<Integer> scores = new ArrayList<>(Arrays.asList(1, 2));
+        assertEquals(1.5, GradeAnalyzer.calculateAverage(scores));
     }
 
     @Test
-    void calculateAverageWithDecimalResult() {
-        ArrayList<Integer> scores = new ArrayList<>();
-        scores.add(80);
-        scores.add(81);
-
-        assertEquals(80.5, GradeAnalyzer.calculateAverage(scores), 0.001);
+    void calculateAverage_handlesAllSameValues() {
+        ArrayList<Integer> scores = new ArrayList<>(Arrays.asList(88, 88, 88));
+        assertEquals(88.0, GradeAnalyzer.calculateAverage(scores));
     }
 
+    // Additional test: verify the average of ten scores
     @Test
     void calculateAverageWithTenScores() {
-        ArrayList<Integer> scores = new ArrayList<>();
-        for (int score = 10; score <= 100; score += 10) {
-            scores.add(score);
-        }
-
-        assertEquals(55.0, GradeAnalyzer.calculateAverage(scores), 0.001);
+        ArrayList<Integer> scores = new ArrayList<>(
+                Arrays.asList(60, 65, 70, 75, 80, 85, 90, 95, 100, 80));
+        assertEquals(80.0, GradeAnalyzer.calculateAverage(scores));
     }
 }
